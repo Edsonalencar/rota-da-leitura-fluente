@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rota da Leitura Fluente</title>
+<meta name="description" content="Fichas prontas para imprimir, em ordem progressiva, da sílaba ao texto curto, para crianças de 6 a 9 anos.">
+<meta name="theme-color" content="#BFE8FF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rota da Leitura Fluente">
+<meta property="og:description" content="Fichas prontas para imprimir, em ordem progressiva, da sílaba ao texto curto, para crianças de 6 a 9 anos.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/andika-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilo.css">
+<script src="assets/js/pagina.js" defer></script>
+
+<!-- Pixel da Meta: somente PageView. O autoConfig desligado impede o envio automático de cliques em botões. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1726902178926068');
+fbq('init','1726902178926068');
+fbq('track','PageView');
+</script>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1726902178926068&amp;ev=PageView&amp;noscript=1"></noscript>
+
+<!-- Desenhos reutilizados na página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="lino" viewBox="0 0 240 240">
+    <g stroke="#1B2559" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M60 176Q26 188 14 214Q48 218 82 200Z" fill="#2C93D6"/>
+      <rect x="18" y="92" width="66" height="88" rx="24" fill="#FFCB2E"/>
+      <rect x="22" y="134" width="36" height="34" rx="11" fill="#FFE07A"/>
+      <path d="M102 208v18m-12 0h22M146 208v18m-10 0h22" fill="none" stroke="#E8782A" stroke-width="8"/>
+      <path class="topete" d="M116 40C98 22 106 8 122 5C119 16 126 21 134 13C142 22 140 34 132 40Z" fill="#2C93D6"/>
+      <path d="M124 34C176 34 204 78 204 128C204 182 170 212 124 212C78 212 46 182 46 128C46 78 74 34 124 34Z" fill="#4FB8F0"/>
+      <path d="M130 128C164 128 184 148 182 170C178 194 156 207 128 207C100 207 80 192 80 168C80 146 100 128 130 128Z" fill="#E3F6FF" stroke="none"/>
+      <path d="M66 112Q88 138 80 184" fill="none" stroke-width="17"/>
+      <path d="M66 112Q88 138 80 184" fill="none" stroke="#FFCB2E" stroke-width="8"/>
+      <path d="M80 94L54 88" fill="none" stroke-width="6"/>
+      <circle cx="105" cy="97" r="26" fill="#fff" stroke-width="7"/>
+      <circle cx="159" cy="97" r="26" fill="#fff" stroke-width="7"/>
+      <g class="olhos" stroke="none"><circle cx="110" cy="100" r="11" fill="#1B2559"/><circle cx="154" cy="100" r="11" fill="#1B2559"/><circle cx="114" cy="96" r="4" fill="#fff"/><circle cx="158" cy="96" r="4" fill="#fff"/></g>
+      <path d="M120 122Q132 116 144 122L132 141Z" fill="#FF9F2E"/>
+      <circle cx="84" cy="130" r="8" fill="#FF7EB6" stroke="none"/><circle cx="180" cy="130" r="8" fill="#FF7EB6" stroke="none"/>
+      <path d="M86 158L131 169L176 158V166L131 178L86 166Z" fill="#fff"/>
+      <path d="M82 162L131 175V220L82 206Z" fill="#FF6F59"/><path d="M180 162L131 175V220L180 206Z" fill="#FF8D7B"/>
+      <path class="asa" d="M56 128C30 148 34 188 90 192C96 172 80 142 56 128Z" fill="#2C93D6"/>
+      <path d="M200 132C224 150 216 188 170 192C166 174 180 146 200 132Z" fill="#2C93D6"/>
+    </g>
+  </symbol>
+  <symbol id="nuvem" viewBox="0 0 200 100"><path d="M42 92a30 30 0 0 1-2-60 44 44 0 0 1 82-10 34 34 0 0 1 44 26 23 23 0 0 1-4 44Z" fill="#fff"/></symbol>
+  <symbol id="estrela" viewBox="0 0 48 48"><path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2Z" fill="currentColor" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="certo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="currentColor"/><path class="traco" pathLength="1" d="M9 17l5 5 10-11" fill="none" stroke="#1B2559" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="seta" viewBox="0 0 32 32"><path d="M5 16h21M17 7l9 9-9 9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="progresso" aria-hidden="true"><i></i></div>
+
+<main>
+<!-- 1. Primeira seção -->
+<section class="hero" id="inicio">
+  <div class="ceu" aria-hidden="true">
+    <svg class="nuvem n1" data-vel=".28"><use href="#nuvem"/></svg>
+    <svg class="nuvem n2" data-vel=".16"><use href="#nuvem"/></svg>
+    <svg class="nuvem n3" data-vel=".4"><use href="#nuvem"/></svg>
+    <svg class="astro a1"><use href="#estrela"/></svg>
+    <svg class="astro a3"><use href="#estrela"/></svg>
+  </div>
+  <svg class="bandeiras" viewBox="0 0 1440 92" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-20 4Q230 76 480 4" fill="none" stroke="#1B2559" stroke-width="4"/><path class="f" style="--i:0" d="M17 17h38l-19 38Z" fill="#FF8D7B" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:1" d="M72 28h38l-19 38Z" fill="#FFCB2E" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:2" d="M128 35h38l-19 38Z" fill="#7DD070" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:3" d="M183 39h38l-19 38Z" fill="#5CC3F5" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:4" d="M239 39h38l-19 38Z" fill="#B79AF0" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:5" d="M294 35h38l-19 38Z" fill="#FF7EB6" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:6" d="M350 28h38l-19 38Z" fill="#FF8D7B" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:7" d="M405 17h38l-19 38Z" fill="#FFCB2E" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path d="M480 4Q720 76 960 4" fill="none" stroke="#1B2559" stroke-width="4"/><path class="f" style="--i:8" d="M514 17h38l-19 38Z" fill="#7DD070" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:9" d="M568 28h38l-19 38Z" fill="#5CC3F5" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:10" d="M621 35h38l-19 38Z" fill="#B79AF0" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:11" d="M674 39h38l-19 38Z" fill="#FF7EB6" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:12" d="M728 39h38l-19 38Z" fill="#FF8D7B" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:13" d="M781 35h38l-19 38Z" fill="#FFCB2E" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:14" d="M834 28h38l-19 38Z" fill="#7DD070" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:15" d="M888 17h38l-19 38Z" fill="#5CC3F5" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path d="M960 4Q1210 76 1460 4" fill="none" stroke="#1B2559" stroke-width="4"/><path class="f" style="--i:16" d="M997 17h38l-19 38Z" fill="#B79AF0" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:17" d="M1052 28h38l-19 38Z" fill="#FF7EB6" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:18" d="M1108 35h38l-19 38Z" fill="#FF8D7B" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:19" d="M1163 39h38l-19 38Z" fill="#FFCB2E" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:20" d="M1219 39h38l-19 38Z" fill="#7DD070" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:21" d="M1274 35h38l-19 38Z" fill="#5CC3F5" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:22" d="M1330 28h38l-19 38Z" fill="#B79AF0" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:23" d="M1385 17h38l-19 38Z" fill="#FF7EB6" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/></svg>
+  <div class="caixa hero-grade">
+    <div class="hero-texto">
+      <p class="selo">Material digital para imprimir</p>
+      <h1 aria-label="A criança lê sílaba por sílaba?"><span aria-hidden="true"><span class="p"><span class="s" style="--i:0;--c:#FF6F59">A</span></span> <span class="p"><span class="s" style="--i:1;--c:#F5B400">cri</span><span class="s" style="--i:2;--c:#4CB944">an</span><span class="s" style="--i:3;--c:#2C93D6">ça</span></span> <span class="p"><span class="s" style="--i:4;--c:#7B4BC4">lê</span></span> <span class="p"><span class="s" style="--i:5;--c:#F0559B">sí</span><span class="s" style="--i:6;--c:#FF6F59">la</span><span class="s" style="--i:7;--c:#F5B400">ba</span></span> <span class="p"><span class="s" style="--i:8;--c:#4CB944">por</span></span> <span class="p"><span class="s" style="--i:9;--c:#2C93D6">sí</span><span class="s" style="--i:10;--c:#7B4BC4">la</span><span class="s" style="--i:11;--c:#F0559B">ba?</span></span></span></h1>
+      <p class="sub">A Rota da Leitura Fluente traz fichas prontas para imprimir, em ordem progressiva, da sílaba ao texto curto, sem você montar material do zero.</p>
+      <ul class="beneficios">
+        <li><svg aria-hidden="true"><use href="#certo"/></svg>3 módulos completos</li>
+        <li><svg aria-hidden="true"><use href="#certo"/></svg>15 PDFs prontos para imprimir</li>
+        <li><svg aria-hidden="true"><use href="#certo"/></svg>Para crianças de 6 a 9 anos</li>
+      </ul>
+    </div>
+    <div class="hero-capa">
+      <div class="capa" data-inclina>
+        <img src="assets/img/capa.png" width="1080" height="1080" fetchpriority="high" alt="Capa do produto Rota da Leitura Fluente, com o Lino, um passarinho azul de óculos redondos, mochila amarela e livro coral.">
+      </div>
+      <svg class="astro a2" aria-hidden="true"><use href="#estrela"/></svg>
+      <svg class="lino lino-hero" aria-hidden="true"><use href="#lino"/></svg>
+    </div>
+    <div class="hero-compra">
+      <a class="botao" href="https://pay.kiwify.com.br/cSrRFQ6">Quero a Rota da Leitura Fluente<svg aria-hidden="true"><use href="#seta"/></svg></a>
+      <p>Pagamento único de R$&nbsp;37,00, com Pix ou cartão.</p>
+    </div>
+  </div>
+  <svg class="colinas" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 90C240 10 480 20 760 100S1240 160 1440 60V200H0Z" fill="#A9E29B"/>
+    <path d="M0 140C300 70 560 190 860 140S1260 80 1440 130V200H0Z" fill="#7DD070"/>
+    <path d="M0 186C360 140 700 200 1000 178S1320 160 1440 180V200H0Z" fill="#fff"/>
+  </svg>
+</section>
+
+<!-- 2. Dificuldade -->
+<section class="dificuldade">
+  <div class="caixa duas">
+    <div>
+      <h2 data-r="esq">Quando a leitura trava, a criança perde o ritmo</h2>
+      <p data-r="esq">Ela conhece as letras, mas junta os sons com esforço. Ela lê uma palavra, para e tenta a palavra seguinte. No fim da frase, o sentido já se perdeu.</p>
+      <p data-r="esq">O problema nem sempre é falta de treino. Muitas vezes, falta uma ordem clara de prática, com passos curtos e repetição na medida certa.</p>
+    </div>
+    <div class="trava" data-r="zoom" aria-hidden="true">
+      <div class="linhas">
+        <b style="--l:3.2;--i:0"></b><b style="--l:5;--i:1"></b><b style="--l:2.2;--i:2"></b><b style="--l:4.4;--i:3"></b><b style="--l:3;--i:4"></b><b style="--l:5.4;--i:5"></b><b style="--l:2.6;--i:6"></b>
+      </div>
+      <svg class="lino"><use href="#lino"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Rota em quatro passos -->
+<section class="rota onda" style="--fundo:#E4F7DE">
+  <div class="caixa">
+    <h2 class="centro" data-r="zoom">Uma rota simples, em quatro passos</h2>
+    <div class="trilha">
+      <svg class="caminho" aria-hidden="true"><defs><mask id="revela" maskUnits="userSpaceOnUse"><path class="m" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/></mask></defs><path class="base" fill="none"/><path class="feito" fill="none" mask="url(#revela)"/></svg>
+      <svg class="lino viajante" aria-hidden="true"><use href="#lino"/></svg>
+      <ol>
+        <li style="--c:#FF8D7B"><span class="parada" aria-hidden="true"><svg><use href="#estrela"/></svg></span><div class="cartao" data-r="sobe"><div class="blocos" aria-hidden="true"><i style="--w:2"></i></div><h3>Passo 1: Sílaba</h3><p>A criança reconhece os sons sem soletrar cada letra.</p></div></li>
+        <li style="--c:#FFCB2E"><span class="parada" aria-hidden="true"><svg><use href="#estrela"/></svg></span><div class="cartao" data-r="sobe"><div class="blocos junto" aria-hidden="true"><i style="--w:2"></i><i style="--w:2"></i><i style="--w:2"></i></div><h3>Passo 2: Palavra</h3><p>A criança lê palavras inteiras com mais segurança.</p></div></li>
+        <li style="--c:#5CC3F5"><span class="parada" aria-hidden="true"><svg><use href="#estrela"/></svg></span><div class="cartao" data-r="sobe"><div class="blocos" aria-hidden="true"><i style="--w:1.4"></i><i style="--w:3"></i><i style="--w:1.8"></i><i style="--w:2.4"></i></div><h3>Passo 3: Frase</h3><p>A criança junta as palavras em blocos, com ritmo e sentido.</p></div></li>
+        <li style="--c:#B79AF0"><span class="parada" aria-hidden="true"><svg><use href="#estrela"/></svg></span><div class="cartao" data-r="sobe"><div class="blocos texto" aria-hidden="true"><i style="--w:9"></i><i style="--w:8"></i><i style="--w:5"></i></div><h3>Passo 4: Texto curto</h3><p>A criança lê, entende e reconta o que leu.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Prévias -->
+<section class="previas onda" style="--fundo:#FFF6D6">
+  <div class="caixa">
+    <h2 data-r="esq">Veja o material por dentro</h2>
+    <p class="intro" data-r="esq">As imagens abaixo mostram páginas reais dos PDFs. Você imprime, recorta quando o material pede e aplica em sessões curtas.</p>
+  </div>
+  <div class="galeria" tabindex="0" role="group" aria-label="Prévias das páginas internas dos PDFs">
+    <figure style="--c:#FF8D7B;--g:-3deg" data-r="folha"><button type="button" aria-label="Ampliar a imagem: Cartelas coloridas para treinar sílabas"><img src="assets/img/previa-silabas.png" loading="lazy" alt="Página interna do PDF com cartelas coloridas para treinar sílabas."></button><figcaption>Cartelas coloridas para treinar sílabas</figcaption></figure>
+    <figure style="--c:#5CC3F5;--g:1.5deg" data-r="folha"><button type="button" aria-label="Ampliar a imagem: Textos curtos com perguntas de compreensão"><img src="assets/img/previa-textos.png" loading="lazy" alt="Página interna do PDF com um texto curto e perguntas de compreensão."></button><figcaption>Textos curtos com perguntas de compreensão</figcaption></figure>
+    <figure style="--c:#6CCB5F;--g:3deg" data-r="folha"><button type="button" aria-label="Ampliar a imagem: Jogos de leitura para imprimir"><img src="assets/img/previa-jogos.png" loading="lazy" alt="Página interna do PDF com um jogo de leitura para imprimir."></button><figcaption>Jogos de leitura para imprimir</figcaption></figure>
+  </div>
+</section>
+
+<!-- 5. Módulo 1 -->
+<section class="modulo onda" style="--fundo:#fff;--c:#FF8D7B">
+  <div class="caixa pasta">
+    <div class="frente" data-r="esq">
+      <svg class="desenho lupa" viewBox="0 0 160 120" aria-hidden="true"><g stroke="#1B2559" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="14" width="104" height="92" rx="12" fill="#fff"/><path d="M28 38h70M28 58h44M28 78h60" stroke="#FFB3A6" stroke-width="9"/><g class="mexe"><path d="M118 82l26 26" stroke-width="13"/><circle cx="98" cy="62" r="27" fill="#CDEEFF" fill-opacity=".85"/><path d="M84 56a16 16 0 0 1 12-10" fill="none" stroke="#fff"/></g></g></svg>
+      <h2>Módulo 1: Saia do Lugar Hoje</h2>
+      <p>Você descobre onde a leitura trava e começa o treino no mesmo dia.</p>
+    </div>
+    <ul class="itens" data-lista>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Teste rápido: onde a leitura trava</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Cartelas das sílabas que mais travam</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Palavras em escada: sílabas simples</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Frases curtas sem soletrar</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Plano de aplicação de 7 dias</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Módulo 2 -->
+<section class="modulo" style="--fundo:#fff;--c:#5CC3F5">
+  <div class="caixa pasta inverte">
+    <div class="frente" data-r="dir">
+      <svg class="desenho escada" viewBox="0 0 160 120" aria-hidden="true"><g stroke="#1B2559" stroke-width="5" stroke-linejoin="round"><rect x="10" y="82" width="34" height="28" rx="7" fill="#FF8D7B"/><rect x="44" y="58" width="34" height="52" rx="7" fill="#FFCB2E"/><rect x="78" y="34" width="34" height="76" rx="7" fill="#6CCB5F"/><rect x="112" y="10" width="34" height="100" rx="7" fill="#B79AF0"/></g></svg>
+      <h2>Módulo 2: A Rota Completa da Fluência</h2>
+      <p>Este é o material principal da rota, com prática progressiva de sons, palavras, frases e textos.</p>
+    </div>
+    <ul class="itens" data-lista>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Sílabas e sons: fichas progressivas</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Palavras frequentes: leitura automática</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Frases em escada: de três a oito palavras</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Textos curtos com compreensão</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Cartelas de leitura repetida com registro</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. Módulo 3 -->
+<section class="modulo ultimo" style="--fundo:#fff;--c:#7DD070">
+  <div class="caixa pasta">
+    <div class="frente" data-r="esq">
+      <svg class="desenho trofeu" viewBox="0 0 160 120" aria-hidden="true"><g stroke="#1B2559" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 22H26c0 26 12 36 30 36M110 22h24c0 26-12 36-30 36" fill="none"/><path d="M48 10h64v28c0 24-14 38-32 38S48 62 48 38Z" fill="#FFCB2E"/><path d="M80 76v18M56 110h48c0-10-8-16-24-16s-24 6-24 16Z" fill="#FF8D7B"/><path class="mexe" d="M80 22l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z" fill="#fff" stroke-width="4"/></g></svg>
+      <h2>Módulo 3: Mantenha e Avance</h2>
+      <p>Você mantém a constância com desafio, jogos, registros e orientação para corrigir sem travar a criança.</p>
+    </div>
+    <ul class="itens" data-lista>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Desafio de leitura de 21 dias</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Jogos de leitura para imprimir</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Compreensão e vocabulário</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Acompanhamento de progresso e certificados</li>
+      <li><svg aria-hidden="true"><use href="#certo"/></svg>Guia do adulto: corrigir sem travar a criança</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. Chamada intermediária -->
+<section class="chamada onda" style="--fundo:#FFD84D">
+  <div class="caixa">
+    <svg class="lino" aria-hidden="true" data-r="pula"><use href="#lino"/></svg>
+    <div>
+      <h2 data-r="sobe">Comece pelo primeiro passo hoje</h2>
+      <p data-r="sobe">Imprima o teste rápido, descubra onde a leitura trava e siga o plano de 7 dias.</p>
+      <div data-r="zoom"><a class="botao coral" href="https://pay.kiwify.com.br/cSrRFQ6">Quero começar agora<svg aria-hidden="true"><use href="#seta"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Para quem é -->
+<section class="quem onda" style="--fundo:#fff">
+  <div class="caixa">
+    <h2 data-r="esq">Para quem é a Rota da Leitura Fluente</h2>
+    <ul class="publico">
+      <li data-r="gira" style="--c:#CDEEFF"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B2559" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="10" width="52" height="34" rx="6" fill="#6CCB5F"/><path d="M16 22h20M16 32h12" stroke="#fff"/><path d="M20 44l-6 12M44 44l6 12" fill="none"/></g></svg>Para professoras alfabetizadoras do primeiro ao terceiro ano</li>
+      <li data-r="gira" style="--c:#FFE1DB"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B2559" stroke-width="4" stroke-linejoin="round"><path d="M44 8l12 12-32 32-16 4 4-16Z" fill="#FFCB2E"/><path d="M36 16l12 12M12 40l12 12" fill="none"/><path d="M44 8l12 12-8 8-12-12Z" fill="#FF7EB6"/></g></svg>Para profissionais de reforço escolar</li>
+      <li data-r="gira" style="--c:#FFF0B8"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B2559" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M12 30v26h40V30" fill="#fff"/><path d="M6 32L32 8l26 24Z" fill="#FF8D7B"/><path d="M26 56V42h12v14" fill="#5CC3F5"/></g></svg>Para pais que querem ajudar em casa com material pronto</li>
+      <li data-r="gira" style="--c:#E9DFFF"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1B2559" stroke-width="4" stroke-linejoin="round"><path d="M32 18C24 10 12 10 6 13v38c8-3 19-2 26 5 7-7 18-8 26-5V13c-6-3-18-3-26 5Z" fill="#fff"/><path d="M32 18v38" fill="none"/><path d="M14 24c4-1 8 0 11 2M14 34c4-1 8 0 11 2M50 24c-4-1-8 0-11 2M50 34c-4-1-8 0-11 2" fill="none" stroke="#9B78E3" stroke-linecap="round"/></g></svg>Para crianças de 6 a 9 anos que já conhecem letras e sons iniciais</li>
+    </ul>
+    <p class="aviso" data-r="sobe">O material pede a mediação de um adulto. Ele não substitui a avaliação de um profissional quando a criança apresenta dificuldade persistente de aprendizagem.</p>
+  </div>
+</section>
+
+<!-- 10. Oferta -->
+<section class="oferta onda" style="--fundo:#BFE8FF">
+  <div class="ceu" aria-hidden="true"><svg class="nuvem n1" data-vel=".12"><use href="#nuvem"/></svg><svg class="nuvem n2" data-vel=".2"><use href="#nuvem"/></svg></div>
+  <div class="caixa">
+    <div class="kit" data-r="zoom" data-festa>
+      <svg class="bandeiras" viewBox="0 0 1440 92" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-20 4Q230 76 480 4" fill="none" stroke="#1B2559" stroke-width="4"/><path class="f" style="--i:0" d="M17 17h38l-19 38Z" fill="#FF8D7B" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:1" d="M72 28h38l-19 38Z" fill="#FFCB2E" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:2" d="M128 35h38l-19 38Z" fill="#7DD070" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:3" d="M183 39h38l-19 38Z" fill="#5CC3F5" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:4" d="M239 39h38l-19 38Z" fill="#B79AF0" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:5" d="M294 35h38l-19 38Z" fill="#FF7EB6" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:6" d="M350 28h38l-19 38Z" fill="#FF8D7B" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:7" d="M405 17h38l-19 38Z" fill="#FFCB2E" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path d="M480 4Q720 76 960 4" fill="none" stroke="#1B2559" stroke-width="4"/><path class="f" style="--i:8" d="M514 17h38l-19 38Z" fill="#7DD070" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:9" d="M568 28h38l-19 38Z" fill="#5CC3F5" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:10" d="M621 35h38l-19 38Z" fill="#B79AF0" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:11" d="M674 39h38l-19 38Z" fill="#FF7EB6" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:12" d="M728 39h38l-19 38Z" fill="#FF8D7B" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:13" d="M781 35h38l-19 38Z" fill="#FFCB2E" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:14" d="M834 28h38l-19 38Z" fill="#7DD070" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:15" d="M888 17h38l-19 38Z" fill="#5CC3F5" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path d="M960 4Q1210 76 1460 4" fill="none" stroke="#1B2559" stroke-width="4"/><path class="f" style="--i:16" d="M997 17h38l-19 38Z" fill="#B79AF0" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:17" d="M1052 28h38l-19 38Z" fill="#FF7EB6" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:18" d="M1108 35h38l-19 38Z" fill="#FF8D7B" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:19" d="M1163 39h38l-19 38Z" fill="#FFCB2E" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:20" d="M1219 39h38l-19 38Z" fill="#7DD070" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:21" d="M1274 35h38l-19 38Z" fill="#5CC3F5" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:22" d="M1330 28h38l-19 38Z" fill="#B79AF0" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/><path class="f" style="--i:23" d="M1385 17h38l-19 38Z" fill="#FF7EB6" stroke="#1B2559" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div class="kit-lista">
+        <h2>Tudo isso em um único kit</h2>
+        <ul class="itens" data-lista style="--c:#7DD070">
+          <li><svg aria-hidden="true"><use href="#certo"/></svg>3 módulos completos</li>
+          <li><svg aria-hidden="true"><use href="#certo"/></svg>15 PDFs em formato A4</li>
+          <li><svg aria-hidden="true"><use href="#certo"/></svg>Fichas, cartelas, frases, textos, jogos e certificados</li>
+          <li><svg aria-hidden="true"><use href="#certo"/></svg>Acesso pela área de membros da Kiwify</li>
+          <li><svg aria-hidden="true"><use href="#certo"/></svg>Material digital para imprimir em casa ou na escola</li>
+        </ul>
+      </div>
+      <div class="kit-preco">
+        <p class="preco">R$&nbsp;37,00</p>
+        <p>Pagamento único, com Pix ou cartão.</p>
+        <a class="botao" href="https://pay.kiwify.com.br/cSrRFQ6">Quero a Rota da Leitura Fluente<svg aria-hidden="true"><use href="#seta"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Garantia -->
+<section class="garantia onda" style="--fundo:#FFE3F0">
+  <div class="caixa duas">
+    <div class="calendario" data-r="gira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div>
+      <h2 data-r="dir">Você tem 7 dias de garantia</h2>
+      <p data-r="dir">Se o material não fizer sentido para a sua realidade, você pode pedir o reembolso dentro de 7 dias, conforme as regras da plataforma de pagamento.</p>
+      <div data-r="zoom"><a class="botao" href="https://pay.kiwify.com.br/cSrRFQ6">Quero garantir o meu acesso<svg aria-hidden="true"><use href="#seta"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. Perguntas frequentes -->
+<section class="faq onda" style="--fundo:#fff">
+  <div class="caixa">
+    <h2 data-r="esq">Perguntas frequentes</h2>
+    <div class="perguntas">
+      <details data-r="sobe" style="--c:#FF8D7B"><summary>O material é físico ou digital?<i aria-hidden="true"></i></summary><p>O material é digital. Você recebe o acesso pela área de membros da Kiwify e imprime os PDFs quando quiser.</p></details>
+      <details data-r="sobe" style="--c:#FFCB2E"><summary>Para qual idade o material foi feito?<i aria-hidden="true"></i></summary><p>O material foi feito para crianças de 6 a 9 anos, com mediação de um adulto.</p></details>
+      <details data-r="sobe" style="--c:#7DD070"><summary>Preciso montar as atividades?<i aria-hidden="true"></i></summary><p>Não. As fichas, as cartelas, os textos e os registros já estão prontos para imprimir e aplicar.</p></details>
+      <details data-r="sobe" style="--c:#5CC3F5"><summary>Como recebo o acesso depois da compra?<i aria-hidden="true"></i></summary><p>Depois da confirmação do pagamento, a Kiwify libera o acesso à área de membros com os 3 módulos.</p></details>
+      <details data-r="sobe" style="--c:#B79AF0"><summary>Quais são as formas de pagamento?<i aria-hidden="true"></i></summary><p>Você pode pagar com Pix ou com cartão, no checkout seguro da Kiwify.</p></details>
+      <details data-r="sobe" style="--c:#FF9CC8"><summary>E se eu tiver alguma dúvida sobre o acesso?<i aria-hidden="true"></i></summary><p>Você pode escrever para <a href="mailto:contato@edsonalencar.com.br">contato@edsonalencar.com.br</a> e pedir ajuda.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 13. Rodapé -->
+<footer class="onda" style="--fundo:#BDEBB2">
+  <div class="caixa">
+    <svg class="lino" aria-hidden="true"><use href="#lino"/></svg>
+    <div>
+      <p><strong>Rota da Leitura Fluente. Material digital para imprimir.</strong></p>
+      <p>Suporte: <a href="mailto:contato@edsonalencar.com.br">contato@edsonalencar.com.br</a>.</p>
+      <p>Este produto não promete resultado igual para todas as crianças, porque cada criança aprende no seu ritmo.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Botão fixo no celular -->
+<div class="fixo"><a class="botao" href="https://pay.kiwify.com.br/cSrRFQ6">Quero a Rota da Leitura Fluente<svg aria-hidden="true"><use href="#seta"/></svg></a></div>
+
+<!-- Prévia ampliada -->
+<dialog class="ampliada" aria-label="Imagem ampliada"><button type="button" aria-label="Fechar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></button><img alt=""></dialog>
+</body>
+</html>
