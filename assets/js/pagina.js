@@ -7,7 +7,8 @@
   const params = new URLSearchParams(location.search);
   $$('a[href^="https://pay.kiwify.com.br/"]').forEach(a => {
     const url = new URL(a.href);
-    params.forEach((valor, nome) => url.searchParams.append(nome, valor));
+    url.searchParams.set('split', '1');
+    params.forEach((valor, nome) => { if (nome !== 'split') url.searchParams.append(nome, valor); });
     a.href = url;
   });
 
