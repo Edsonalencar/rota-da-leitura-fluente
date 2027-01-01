@@ -29,7 +29,7 @@
 
   /* 4. Entradas ao rolar */
   $$('[data-lista]').forEach(l => $$('li', l).forEach((li, i) => li.style.setProperty('--i', i)));
-  ['.publico', '.galeria', '.trilha ol'].forEach(s => $$('[data-r]', $(s)).forEach((el, i) => el.style.setProperty('--d', i * .1 + 's')));
+  ['.cenas', '.galeria', '.placas'].forEach(s => $$('[data-r]', $(s)).forEach((el, i) => el.style.setProperty('--d', i * .1 + 's')));
   document.documentElement.classList.add('js');
   const entrada = new IntersectionObserver(lista => lista.forEach(e => {
     if (!e.isIntersecting) return;
@@ -60,35 +60,6 @@
     }
   }
 
-  /* 6. Caminho pontilhado: passa pelas quatro paradas e acompanha a rolagem */
-  const trilha = $('.trilha'), itens = $$('li', trilha), paradas = $$('.parada', trilha);
-  const base = $('.base', trilha), feito = $('.feito', trilha), mascara = $('.m', trilha), viajante = $('.viajante', trilha);
-  let total = 0, marcos = [], largo = false;
-  function desenha() {
-    largo = innerWidth >= 900;
-    const o = trilha.getBoundingClientRect();
-    const pts = paradas.map(p => { const r = p.getBoundingClientRect(); return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2]; });
-    let d;
-    if (largo) {
-      d = `M${-20} ${pts[0][1] + 30}`;
-      let [px, py] = [-20, pts[0][1] + 30];
-      for (const [x, y] of [...pts, [o.width + 10, pts[3][1] - 50]]) { const m = (px + x) / 2; d += `C${m} ${py} ${m} ${y} ${x} ${y}`; [px, py] = [x, y]; }
-    } else {
-      d = `M${pts[0][0]} ${pts[0][1] - 70}`;
-      let py = pts[0][1] - 70, lado = 1;
-      for (const [x, y] of pts) { const v = 24 * lado; d += `C${x + v} ${py + (y - py) * .35} ${x + v} ${py + (y - py) * .65} ${x} ${y}`; py = y; lado = -lado; }
-    }
-    [base, feito, mascara].forEach(p => p.setAttribute('d', d));
-    total = base.getTotalLength();
-    mascara.style.strokeDasharray = total;
-    // Distância de cada parada ao longo do caminho
-    marcos = pts.map(([x, y]) => {
-      let melhor = 0, menor = 1e9;
-      for (let s = 0; s <= total; s += 6) { const q = base.getPointAtLength(s), k = (q.x - x) ** 2 + (q.y - y) ** 2; if (k < menor) { menor = k; melhor = s; } }
-      return melhor;
-    });
-  }
-
   /* 7. Tudo o que acompanha a rolagem roda em um único quadro */
   const barra = $('.progresso i'), nuvens = $$('[data-vel]');
   let pedido = 0;
@@ -97,21 +68,11 @@
     const y = scrollY, h = innerHeight, raiz = document.documentElement;
     barra.style.setProperty('--p', Math.min(1, y / Math.max(1, raiz.scrollHeight - h)));
     if (!calmo) nuvens.forEach(n => { const r = n.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < h) n.style.setProperty('--y', -r.top * n.dataset.vel + 'px'); });
-    const r = trilha.getBoundingClientRect();
-    if (r.top > h * 1.2 || r.bottom < -h * .4) return;
-    let p = largo ? (h * .82 - r.top) / (h * .55) : (h * .62 - r.top) / r.height;
-    p = calmo ? 1 : Math.max(0, Math.min(1, p));
-    const s = p * total, a = base.getPointAtLength(s), b = base.getPointAtLength(Math.max(0, s - 8));
-    mascara.style.strokeDashoffset = total - s;
-    const giro = largo ? Math.max(-16, Math.min(16, Math.atan2(a.y - b.y, a.x - b.x || 1) * 40)) : (a.x - b.x) * 3;
-    viajante.style.transform = `translate(${a.x}px,${a.y}px) rotate(${giro}deg)`;
-    itens.forEach((li, i) => li.classList.toggle('passou', s >= marcos[i] - 12));
   }
   const agenda = () => { pedido ||= requestAnimationFrame(quadro); };
-  const refaz = () => { desenha(); agenda(); };
   addEventListener('scroll', agenda, { passive: true });
-  new ResizeObserver(refaz).observe(trilha);
-  addEventListener('resize', refaz);
+  addEventListener('resize', agenda);
+  agenda();
 
   /* 8. A capa inclina de leve conforme o mouse */
   if (!calmo && matchMedia('(hover: hover)').matches) {
@@ -123,6 +84,103 @@
     });
     capa.addEventListener('pointerleave', () => { capa.style.setProperty('--ry', '0deg'); capa.style.setProperty('--rx', '0deg'); });
   }
+
+  /* 9. Cenas: a visitante marca o que reconhece */
+  const cenas = $$('.cena'), balao = $('.balao');
+  const falas = ['Quase sempre não falta esforço. Falta a ordem certa do treino.',
+    'Conheço essa cena. Quase sempre não falta esforço, falta ordem no treino.',
+    'Duas cenas que costumam andar juntas. O treino na ordem certa ajuda a destravar.',
+    'Três cenas. Dá para começar com um passo curto por dia.',
+    'As quatro? Respire. Vocês começam pela sílaba, com 15 minutos por dia.'];
+  cenas.forEach(c => c.addEventListener('click', () => {
+    const ligada = c.getAttribute('aria-pressed') !== 'true';
+    c.setAttribute('aria-pressed', ligada);
+    balao.textContent = falas[cenas.filter(x => x.getAttribute('aria-pressed') === 'true').length];
+    if (ligada) avisa('CenaMarcada', { cena: c.textContent.trim() });
+  }));
+
+  /* 10. Leitor: seis paradas hoje, nenhuma na meta */
+  const leitor = $('.leitor'), silabas = $$('.sil', leitor), numero = $('.paradas b', leitor), veredito = $('.veredito', leitor), repete = $('.repete', leitor);
+  const travas = [1, 3, 6, 7, 10, 13];
+  const ave = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  ave.setAttribute('class', 'ave'); ave.setAttribute('viewBox', '0 0 240 240');
+  ave.innerHTML = '<use href="#lino"/>';
+  let modo = 'hoje', rodada = 0;
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  async function le() {
+    const minha = ++rodada, hoje = modo === 'hoje';
+    leitor.classList.toggle('meta-on', !hoje);
+    $$('.chave button', leitor).forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === modo));
+    silabas.forEach(s => s.classList.remove('vez', 'lida', 'engasgou'));
+    ave.remove();
+    let n = 0;
+    if (!calmo) {
+      numero.textContent = 0; veredito.textContent = 'Lendo...'; repete.disabled = true;
+      leitor.classList.add('tocando');
+      for (const [i, s] of silabas.entries()) {
+        s.classList.add('vez'); s.append(ave);
+        const trava = hoje && travas.includes(i);
+        if (trava) { s.classList.add('engasgou'); numero.textContent = ++n; }
+        await espera(trava ? 820 : hoje ? 300 : 170);
+        if (minha !== rodada) return;
+        s.classList.remove('vez', 'engasgou'); s.classList.add('lida');
+      }
+      leitor.classList.remove('tocando');
+      repete.disabled = false;
+    } else silabas.forEach(s => s.classList.add('lida'));
+    numero.textContent = hoje ? 6 : 0;
+    veredito.textContent = hoje ? 'Ele para no meio e perde o sentido da frase.' : 'Ele lê até o fim e entende a frase.';
+  }
+  $$('.chave button', leitor).forEach(b => b.addEventListener('click', () => { modo = b.dataset.modo; le(); avisa('LeituraComparada', { modo }); }));
+  repete.addEventListener('click', le);
+  const estreia = new IntersectionObserver(([e]) => { if (e.isIntersecting) { estreia.disconnect(); if (!rodada) le(); } }, { threshold: .6 });
+  estreia.observe(leitor);
+
+  /* 11. Treino jogável em três degraus */
+  const escadaria = $('.escadaria'), degraus = $$('button', escadaria), mesa = $('.mesa');
+  const lua = '<svg class="lua" viewBox="0 0 64 64" role="img" aria-label="Desenho de uma lua"><path d="M42 6A27 27 0 1 0 58 42 23 23 0 0 1 42 6Z" fill="#FFCB2E" stroke="#1B2559" stroke-width="4" stroke-linejoin="round"/></svg>';
+  const treinos = [
+    { titulo: 'Junte as sílabas: gato', pecas: ['to', 'ga'], ordem: ['ga', 'to'], classe: 'silabas', dica: 'Toque na primeira sílaba.', certo: 'Isso! A sílaba virou palavra.' },
+    { titulo: 'Qual é a palavra do desenho?', desenho: lua, pecas: ['rua', 'lua', 'lata'], ordem: ['lua'], dica: 'Leia a palavra inteira, sem soletrar.', certo: 'Isso! A palavra saiu inteira.' },
+    { titulo: 'Monte a frase', pecas: ['a lua.', 'O gato', 'olhou'], ordem: ['O gato', 'olhou', 'a lua.'], dica: 'Toque no começo da frase.', certo: 'Isso! A frase ganhou sentido.' }
+  ];
+  const tons = ['#FFD3CA', '#FFF0B8', '#CFEBFC'];
+  let etapa = 0;
+  function monta(n, foco) {
+    etapa = n;
+    const vez = n, t = treinos[n];
+    let k = 0;
+    escadaria.style.setProperty('--d', n);
+    degraus.forEach((d, i) => { d.classList.toggle('feito', i < n); i === n ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'); });
+    mesa.innerHTML = `<h3 tabindex="-1">${t.titulo}</h3>${t.desenho || ''}<div class="montado ${t.classe || ''}"></div><div class="pecas">${t.pecas.map((p, i) => `<button type="button" class="peca" style="--c:${tons[i]}">${p}</button>`).join('')}</div><p class="dica" aria-live="polite">${t.dica}</p>`;
+    if (foco) $('h3', mesa).focus({ preventScroll: true });
+    const montado = $('.montado', mesa), dica = $('.dica', mesa), pecas = $$('.peca', mesa);
+    pecas.forEach(p => {
+      p.addEventListener('animationend', () => p.classList.remove('erro'));
+      p.addEventListener('click', () => {
+        if (p.textContent !== t.ordem[k]) { p.classList.add('erro'); dica.textContent = 'Quase! Tente outra.'; return; }
+        const s = document.createElement('span');
+        s.textContent = p.textContent; montado.append(s); p.disabled = true; k++;
+        if (k < t.ordem.length) { dica.textContent = 'Boa! Agora a próxima.'; return; }
+        pecas.forEach(x => x.disabled = true);
+        montado.classList.add('pronto'); dica.textContent = t.certo;
+        avisa('TreinoDegrau', { degrau: vez + 1 });
+        // Se a visitante trocou de degrau nesse meio tempo, a mesa já é outra
+        setTimeout(() => { if (montado.isConnected) vez < 2 ? monta(vez + 1, true) : fim(); }, 1300);
+      });
+    });
+  }
+  function fim() {
+    degraus.forEach(d => { d.classList.add('feito'); d.removeAttribute('aria-current'); });
+    mesa.innerHTML = `<h3 tabindex="-1">Você subiu a escada!</h3><p>Sílaba, palavra e frase, nessa ordem. No kit, as fichas já vêm prontas para cada passo.</p><button type="button" class="repete">Jogar de novo</button>`;
+    $('h3', mesa).focus({ preventScroll: true });
+    $('.repete', mesa).addEventListener('click', () => monta(0, true));
+    if (!calmo) confete(mesa);
+  }
+  degraus.forEach((d, i) => d.addEventListener('click', () => monta(i)));
+  monta(0);
+
+  function avisa(nome, dados) { document.dispatchEvent(new CustomEvent('metrica', { detail: [nome, dados] })); }
 })();
 
 /* Métricas de navegação da página de vendas, via eventos personalizados do pixel.
@@ -150,7 +208,7 @@
   }, { passive: true });
 
   /* 3. Seção vista: dispara quando metade da seção entra na tela, uma vez por seção */
-  const nomes = { hero: 'topo', projecao: 'projecao-21-dias', previas: 'fichas-reais', oferta: 'oferta', dificuldade: 'dificuldade', rota: 'caminho-dia-a-dia', modulo: 'modulos', chamada: 'chamada-intermediaria', quem: 'para-quem-e', garantia: 'garantia', faq: 'perguntas-frequentes' };
+  const nomes = { hero: 'topo', projecao: 'projecao-21-dias', previas: 'fichas-reais', oferta: 'oferta', dificuldade: 'dificuldade', rota: 'caminho-dia-a-dia', modulo: 'modulos', treino: 'treino-interativo', chamada: 'como-funciona', quem: 'para-quem-e', garantia: 'garantia', faq: 'perguntas-frequentes' };
   const vistos = new Set();
   const observador = new IntersectionObserver(lista => lista.forEach(e => {
     if (!e.isIntersecting) return;
@@ -169,6 +227,9 @@
   }));
   document.querySelectorAll('.galeria button').forEach(b => b.addEventListener('click', () =>
     enviar('PreviaAmpliada', { ...origem, ficha: b.getAttribute('aria-label') })));
+
+  /* Interações novas: cenas, leitor e treino */
+  document.addEventListener('metrica', e => enviar(e.detail[0], { ...origem, ...e.detail[1] }));
 
   /* 5. Tempo engajado: 30 e 60 segundos com a página visível */
   let segundos = 0;
