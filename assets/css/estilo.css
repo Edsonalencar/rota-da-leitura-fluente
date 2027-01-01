@@ -323,3 +323,8 @@ footer a,details a{display:inline-block;padding-block:8px}
 .objecoes{margin:18px 0 0;padding:0;list-style:none;text-align:left;font-weight:700;line-height:1.45}
 .objecoes li{padding:8px 0 8px 30px;position:relative}
 .objecoes li::before{content:"✓";position:absolute;left:2px;color:#2E8F2A;font-weight:900}
+
+/* Versão enxuta: dor, passos e ancoragem */
+.dor-lista{margin-top:22px}
+.passos{margin-top:20px;display:grid;gap:14px;font-size:1.12rem;line-height:1.5;font-weight:700;list-style:none;padding:0}
+.ancoragem{font-weight:700;line-height:1.5;margin-bottom:10px}
