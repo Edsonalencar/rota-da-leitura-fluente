@@ -124,3 +124,58 @@
     capa.addEventListener('pointerleave', () => { capa.style.setProperty('--ry', '0deg'); capa.style.setProperty('--rx', '0deg'); });
   }
 })();
+
+/* Métricas de navegação da página de vendas, via eventos personalizados do pixel.
+   Não dispara InitiateCheckout nem Purchase: quem dispara é a Kiwify no checkout. */
+(() => {
+  const enviar = (nome, dados = {}) => { if (window.fbq) fbq('trackCustom', nome, dados); };
+  const params = new URLSearchParams(location.search);
+  const origem = { utm_content: params.get('utm_content') || 'organico' };
+
+  /* 1. Clique no botão de compra, com a posição na página */
+  document.querySelectorAll('a[href^="https://pay.kiwify.com.br/"]').forEach(a => {
+    a.addEventListener('click', () => {
+      const secao = a.closest('section, .fixo, footer');
+      const posicao = secao ? (secao.className.split(' ')[0] || 'sem-secao') : 'sem-secao';
+      enviar('CliqueBotaoCompra', { ...origem, posicao, texto: a.textContent.trim().slice(0, 60) });
+    });
+  });
+
+  /* 2. Profundidade de rolagem: 25, 50, 75, 90 e 100 por cento */
+  const marcos = [25, 50, 75, 90, 100], disparados = new Set();
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = Math.round((scrollY + innerHeight) / h.scrollHeight * 100);
+    marcos.forEach(m => { if (pct >= m && !disparados.has(m)) { disparados.add(m); enviar('RolagemPagina', { ...origem, percentual: m }); } });
+  }, { passive: true });
+
+  /* 3. Seção vista: dispara quando metade da seção entra na tela, uma vez por seção */
+  const nomes = { hero: 'topo', projecao: 'projecao-21-dias', previas: 'fichas-reais', oferta: 'oferta', dificuldade: 'dificuldade', rota: 'caminho-dia-a-dia', modulo: 'modulos', chamada: 'chamada-intermediaria', quem: 'para-quem-e', garantia: 'garantia', faq: 'perguntas-frequentes' };
+  const vistos = new Set();
+  const observador = new IntersectionObserver(lista => lista.forEach(e => {
+    if (!e.isIntersecting) return;
+    const chave = e.target.className.split(' ')[0];
+    const nome = nomes[chave] || chave;
+    if (vistos.has(nome)) return;
+    vistos.add(nome);
+    enviar('SecaoVista', { ...origem, secao: nome });
+    observador.unobserve(e.target);
+  }), { threshold: .5 });
+  document.querySelectorAll('main section').forEach(s => observador.observe(s));
+
+  /* 4. Interações: abrir pergunta frequente e ampliar prévia de ficha */
+  document.querySelectorAll('.faq details').forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) enviar('PerguntaAberta', { ...origem, pergunta: d.querySelector('summary').textContent.trim().slice(0, 80) });
+  }));
+  document.querySelectorAll('.galeria button').forEach(b => b.addEventListener('click', () =>
+    enviar('PreviaAmpliada', { ...origem, ficha: b.getAttribute('aria-label') })));
+
+  /* 5. Tempo engajado: 30 e 60 segundos com a página visível */
+  let segundos = 0;
+  const relogio = setInterval(() => {
+    if (document.hidden) return;
+    segundos += 5;
+    if (segundos === 30 || segundos === 60) enviar('TempoNaPagina', { ...origem, segundos });
+    if (segundos >= 60) clearInterval(relogio);
+  }, 5000);
+})();
